@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioLink Studio | Create & Customize Your Ultimate Bio Page</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #111827;
+            --card-inner: #1f2937;
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --accent: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px 10px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        header {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Grid Layout for Builder */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        @min-width: 768px {
+            .main-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .panel {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid #374151;
+        }
+
+        .panel-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #3b82f6;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Free Interactive Builder Forms */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--card-inner);
+            border: 1px solid #4b5563;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: border 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Live Preview Mockup Phone */
+        .preview-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .phone-mockup {
+            width: 100%;
+            max-width: 340px;
+            height: 580px;
+            border: 8px solid #374151;
+            border-radius: 36px;
+            background-color: #151c2c;
+            padding: 20px;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            transition: background 0.3s;
+        }
+
+        .phone-header {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 25px;
+        }
+
+        .phone-avatar {
+            width: 70px;
+            height: 70px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            margin: 0 auto 12px;
+        }
+
+        .phone-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .phone-bio {
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        .phone-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .phone-link-btn {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: transform 0.2s;
+        }
+
+        /* Pricing & Checkout */
+        .checkout-box {
+            background: linear-gradient(180deg, #111827 0%, #0d131f 100%);
+            border-radius: 24px;
+            padding: 35px;
+            margin-top: 40px;
+            border: 2px solid #3b82f6;
+            text-align: center;
+        }
+
+        .price-tag {
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            margin: 10px 0;
+        }
+
+        .price-tag span {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* How it works */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+            text-align: left;
+        }
+
+        .step-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #27272a;
+        }
+
+        .step-num {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        /* Crypto List Grid */
+        .crypto-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        @media (min-width: 600px) {
+            .crypto-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .crypto-card {
+            background-color: var(--card-inner);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #374151;
+            position: relative;
+        }
+
+        .crypto-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #60a5fa;
+            margin-bottom: 6px;
+        }
+
+        .address-box {
+            font-family: monospace;
+            font-size: 0.78rem;
+            background-color: #0b0f19;
+            padding: 8px;
+            border-radius: 6px;
+            word-break: break-all;
+            color: #d1d5db;
+            cursor: pointer;
+            border: 1px solid #1f2937;
+        }
+
+        .address-box:hover {
+            border-color: var(--accent);
+        }
+
+        .tooltip {
+            font-size: 0.7rem;
+            color: var(--success);
+            margin-top: 4px;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid #1f2937;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">BioLink Studio Pro</div>
+            <p>Don't pay monthly subscriptions to Linktree. Create your permanent, lightning-fast customized bio page for a single one-time payment.</p>
+        </header>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-num">01</div>
+                <h3>Design For Free</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Test the layout live below. Put your name, bio, and visual branding completely free.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">02</div>
+                <h3>Pay Once</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Choose any of the 6 crypto networks to pay a tiny one-time license fee ($9.99).</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">03</div>
+                <h3>Instant Export</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Take your production-ready clean HTML file code instantly. Lifetime hosting included.</p>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            
+            <div class="panel">
+                <div class="panel-title">🛠️ 1. Free Live Customizer</div>
+                
+                <div class="form-group">
+                    <label>Profile Name</label>
+                    <input type="text" id="inputName" value="Your Brand Name" oninput="updatePreview()">
+                </div>
+
+                <div class="form-group">
+                    <label>Bio Description</label>
+                    <input type="text" id="inputBio" value="Digital Creator & Entrepreneur. Welcome to my space." oninput="updatePreview()">
+                </div>
+
+                <div class="form-group">
+                    <label>Theme Background</label>
+                    <select id="inputTheme" onchange="updateTheme()">
+                        <option value="#151c2c">Dark Slate (Default)</option>
+                        <option value="#0f172a">Deep Space Black</option>
+                        <option value="#4c1d95">Royal Purple</option>
+                        <option value="#064e3b">Emerald Green</option>
+                    </select>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #374151; margin: 20px 0;">
+
+                <div class="form-group">
+                    <label>Custom Link #1 Title</label>
+                    <input type="text" id="link1Title" value="🚀 Visit My Store" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Custom Link #2 Title</label>
+                    <input type="text" id="link2Title" value="📬 Contact via Telegram" oninput="updatePreview()">
+                </div>
+            </div>
+
+            <div class="panel preview-container">
+                <div>
+                    <div style="text-align: center; margin-bottom: 10px; font-size: 0.9rem; color: var(--text-muted);">📱 LIVE PREVIEW MOCKUP</div>
+                    <div class="phone-mockup" id="phoneMockup">
+                        <div class="phone-header">
+                            <div class="phone-avatar"></div>
+                            <div class="phone-name" id="viewName">Your Brand Name</div>
+                            <div class="phone-bio" id="viewBio">Digital Creator & Entrepreneur. Welcome to my space.</div>
+                        </div>
+                        <div class="phone-links">
+                            <a href="#" class="phone-link-btn" id="viewLink1">🚀 Visit My Store</a>
+                            <a href="#" class="phone-link-btn" id="viewLink2">📬 Contact via Telegram</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="checkout-box">
+            <h2 style="font-size: 1.8rem; font-weight: 700;">Satisfied With The Live Preview?</h2>
+            <p style="color: var(--text-muted); margin-top: 5px;">Unlock and download your dedicated custom code source file permanently</p>
+            <div class="price-tag">$9.99 <span>one-time fee</span></div>
+
+            <div style="margin-top: 30px;">
+                <h4 style="color: #cbd5e1;">2. Select a Crypto Network to Complete Payment:</h4>
+                <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 15px;">Click any box to automatically copy the wallet address.</p>
+                
+                <div class="crypto-grid">
+                    
+                    <div class="crypto-card">
+                        <div class="crypto-title">BNB (BSC Network)</div>
+                        <div class="address-box" onclick="copyAddress(this)">0x0Ec16103D83976728E70F46EFebD6f8697050926</div>
+                    </div>
+
+                    <div class="crypto-card">
+                        <div class="crypto-title">Solana (SOL)</div>
+                        <div class="address-box" onclick="copyAddress(this)">VNdVrPVMYSNqp3XnbifyUvvpQiKCRqHVWaHjJPSBoPv</div>
+                    </div>
+
+                    <div class="crypto-card">
+                        <div class="crypto-title">TRON (TRX)</div>
+                        <div class="address-box" onclick="copyAddress(this)">THVcQbRmDCwdo5wqbNxPdTRajJ3FPiJGPY</div>
+                    </div>
+
+                    <div class="crypto-card">
+                        <div class="crypto-title">USDT (BEP20)</div>
+                        <div class="address-box" onclick="copyAddress(this)">0x0Ec16103D83976728E70F46EFebD6f8697050926</div>
+                    </div>
+
+                    <div class="crypto-card">
+                        <div class="crypto-title">USDT (TRC20)</div>
+                        <div class="address-box" onclick="copyAddress(this)">THVcQbRmDCwdo5wqbNxPdTRajJ3FPiJGPY</div>
+                    </div>
+
+                    <div class="crypto-card">
+                        <div class="crypto-title">USDT (SPL Solana)</div>
+                        <div class="address-box" onclick="copyAddress(this)">VNdVrPVMYSNqp3XnbifyUvvpQiKCRqHVWaHjJPSBoPv</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div style="margin-top: 35px; border-top: 1px solid #1f2937; padding-top: 20px;">
+                <p style="font-size: 0.85rem; color: var(--text-muted);">
+                    ℹ️ <b>How do I get my code file?</b> Once transaction is confirmed on-chain, our system tracking mechanism validates deployment. For premium adjustments or custom domain deployment assist, drop your receipt hash code to support email or verification webhook.
+                </p>
+            </div>
+        </div>
+
+        <footer>
+            <p>BioLink Studio Pro © 2026 | Automated Web Utilities</p>
+        </footer>
+    </div>
+
+    <script>
+        function updatePreview() {
+            document.getElementById('viewName').innerText = document.getElementById('inputName').value;
+            document.getElementById('viewBio').innerText = document.getElementById('inputBio').value;
+            document.getElementById('viewLink1').innerText = document.getElementById('link1Title').value;
+            document.getElementById('viewLink2').innerText = document.getElementById('link2Title').value;
+        }
+
+        function updateTheme() {
+            var selectedColor = document.getElementById('inputTheme').value;
+            document.getElementById('phoneMockup').style.backgroundColor = selectedColor;
+        }
+
+        function copyAddress(element) {
+            var textToCopy = element.innerText;
+            navigator.clipboard.writeText(textToCopy).then(function() {
+                // Temporary success text
+                var originalText = element.innerText;
+                element.innerText = "COPIED SUCCESSFULLY! ✓";
+                element.style.color = "#10b981";
+                setTimeout(function(){
+                    element.innerText = originalText;
+                    element.style.color = "#cbd5e1";
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
